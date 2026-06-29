@@ -1,0 +1,2 @@
+forge-std-1.12/=dependencies/forge-std-1.12.0/
+openzeppelin/=src/verifier/vendor/openzeppelin/

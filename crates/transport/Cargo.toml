@@ -1,0 +1,9 @@
+[package]
+name = "transport"
+description = "Moves sensor objects from sources to a prover/exit. Transport trait + DirectTransport (in-memory, M0); the deterministic mesh simulator swaps in behind it later."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }

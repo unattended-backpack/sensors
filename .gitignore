@@ -1,0 +1,32 @@
+# Local configuration (secrets).
+.env
+
+# Recorded per-deployment contract addresses.
+deployments/
+deploy.log
+
+# Demo runtime artifacts.
+events.jsonl
+
+# Prover witness + proof bundles (generated; reproduce via `emit_witness` then
+# proving on a Hierophant instance). Large and tied to the current guest's
+# vkey/image id.
+/witness/
+
+# Local Hierophant dev harness (the override compose for running the CPU pair).
+# Local convenience only — a production deployment runs its own Hierophant
+# (likely GPU) elsewhere and points the prover host at it via env.
+/deploy/
+
+# Real-proof verifier fixtures, generated from the bundles by
+# `make proof-fixtures`; version-specific. The integration test skips when absent.
+contracts/test/fixtures/
+
+# Rust build artifacts.
+/target/
+
+# Foundry build artifacts.
+contracts/out/
+contracts/cache/
+contracts/dependencies/
+contracts/broadcast/

@@ -1,0 +1,16 @@
+[package]
+name = "funder"
+description = "The funder: the only party that can open the sealed aggregate. Decrypts openings, verifies each against its on-chain commitment, and reveals the total."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+sensor = { path = "../sensor" }
+x25519-dalek.workspace = true
+rand_core.workspace = true
+
+[dev-dependencies]
+rand_core = { version = "0.6", features = ["getrandom"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }

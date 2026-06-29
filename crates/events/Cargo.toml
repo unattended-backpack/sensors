@@ -1,0 +1,10 @@
+[package]
+name = "events"
+description = "Structured event stream emitted by the engine and consumed by the visualization. The decoupling seam: the engine only writes, the viz only reads."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

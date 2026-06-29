@@ -1,0 +1,27 @@
+[package]
+name = "protocol"
+description = "Single source of truth for the verifiable-water crypto + aggregation logic. no_std so the identical source runs natively and inside a zkVM guest."
+# Deliberately self-contained (explicit versions, edition 2021) rather than
+# inheriting from the workspace: this is the shared guest crate, path-dep'd from
+# the separate SP1 and RISC Zero guest workspaces, so it must not rely on the
+# loranet workspace's [workspace.dependencies]. edition 2021 because the SP1 /
+# RISC Zero guest toolchains ship older rustc that don't recognize edition 2024.
+edition = "2021"
+license = "MIT OR Apache-2.0"
+version = "0.1.0"
+
+[dependencies]
+curve25519-dalek = { version = "4", default-features = false, features = ["alloc", "zeroize", "serde"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["alloc"] }
+sha2 = { version = "0.10", default-features = false }
+bls12_381 = { version = "0.8", default-features = false }
+# Witness wire format for the zkVM guest input. no_std; postcard is the codec.
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde-big-array = { version = "0.5", default-features = false }
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+# Test-only: building sensor objects requires signing, which the protocol crate
+# itself never does (it is verification-only, to stay no_std/no-rng clean).
+ed25519-dalek = { version = "2", default-features = false, features = ["alloc", "rand_core"] }
+rand_core = { version = "0.6", default-features = false, features = ["getrandom"] }

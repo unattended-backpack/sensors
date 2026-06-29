@@ -1,0 +1,13 @@
+[package]
+name = "chain"
+description = "alloy client for the loranet contracts: load deployed addresses, submit proven epochs to EpochState, set the registry root, and read state back. Targets a configurable L1 RPC."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+alloy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

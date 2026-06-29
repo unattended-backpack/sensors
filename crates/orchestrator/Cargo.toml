@@ -1,0 +1,25 @@
+[package]
+name = "orchestrator"
+description = "The demo runner: wires sensors → transport → blind prover → L1 → funder reveal, scripting the narrative and emitting the event stream."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+sensor = { path = "../sensor" }
+prover = { path = "../prover" }
+transport = { path = "../transport" }
+funder = { path = "../funder" }
+da = { path = "../da" }
+chain = { path = "../chain" }
+events = { path = "../events" }
+
+alloy.workspace = true
+anyhow.workspace = true
+hex.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+x25519-dalek.workspace = true

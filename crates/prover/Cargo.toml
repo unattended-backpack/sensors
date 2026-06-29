@@ -1,0 +1,11 @@
+[package]
+name = "prover"
+description = "The permissionless, blind prover. Prover trait + MockProver (native protocol call + placeholder proof); a real zkVM prover swaps in behind the trait later."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+sha2.workspace = true
+hex.workspace = true

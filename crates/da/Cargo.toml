@@ -1,0 +1,22 @@
+[package]
+name = "da"
+description = "Data availability: publish/fetch the per-epoch backing payload. Trait + EIP-4844 blob backend (publish via alloy, fetch via the beacon sidecar API) + a local-dir backend for dev."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+sensor = { path = "../sensor" }
+alloy.workspace = true
+c-kzg = "2.1"
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+hex.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+rand_core = { version = "0.6", features = ["getrandom"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }

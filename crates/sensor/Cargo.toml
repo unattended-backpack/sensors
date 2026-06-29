@@ -1,0 +1,17 @@
+[package]
+name = "sensor"
+description = "Host-side device model: keygen, signing sealed readings, and encrypting openings to the funder set. The trusted edge — everything downstream is untrusted."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+# Re-enable RNG-bearing features the protocol crate deliberately omits: a sensor
+# generates keys, fresh blindings, and ephemeral encryption secrets.
+ed25519-dalek = { workspace = true, features = ["rand_core"] }
+curve25519-dalek = { workspace = true, features = ["rand_core"] }
+x25519-dalek.workspace = true
+chacha20poly1305.workspace = true
+sha2.workspace = true
+rand_core.workspace = true
